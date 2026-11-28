@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang = "en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <title>
         Norn-My Books
@@ -8,22 +12,60 @@
 
 </head>
 <body>
-<h1 class="mybooks">MY BOOKS</h1>
-<form method="get" th:action="@{/books}">
-    <input type="text" name="q" th:value="${q}">
-    <button type="submit">Search</button>
+<aside class="sidebar">
+    <h1 class="mybooks">NORN</h1>
+    <h2>Add New</h2>
+
+    <form method="post" th:action="@{/books}" th:object="${bookForm}">
+        <p><label>Title <input type="text" th:field="*{title}" maxlength="255" required></label>
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
+        </p>
+        <p><label>Author<input type="text" th:field="*{author}" maxlength="255" required></label>
+            <span class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}" style="color:red"></span>
+        </p>
+        <p><label>Genre<input type="text" th:field="*{genre}" maxlength="100"></label>
+            <span class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color:red"></span>
+        </p>
+        <p><label>Status
+            <select th:field="*{status}">
+                <option th:each="s : ${T(com.example.booktracker.BookStatus).values()}" th:value="${s}" th:text="${s.label}"></option>
+            </select>
+        </label></p>
+        <p><label>Rating(&#9733;)<input type="number" th:field="*{rating}" min="1" max="5"></label>
+            <span class="error" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" style="color:red"></span>
+        </p>
+        <p><label>Review <textarea th:field="*{review}" rows="4" cols="40"></textarea></label>
+            <span class="error" th:if="${#fields.hasErrors('review')}" th:errors="*{review}" style="color:red"></span>
+        </p>
+        <button type="submit">Add Book</button>
+    </form>
+
+</aside>
+
+<form class="search" method="get" th:action="@{/books}">
+    <input class="placeholder"
+            type="text"
+           name="q"
+           th:value="${q}"
+           aria-label="Search by title"
+           placeholder="SEARCH BY TITLE" style="color: #bda993">
+    <button class="searchbutton" type="submit">Search</button>
 </form>
 
-<p th:if="${#lists.isEmpty(books)}">No Books Found</p>
-<p class="sort">
+<hr class="divider">
+
+<nav class="sort" aria-label="Filter  by status">
     <a th:href="@{/books}">All</a>
     <a th:href="@{/books(status='TBR')}">To Be Read</a>
     <a th:href="@{/books(status='READING')}">Currently Reading</a>
     <a th:href="@{/books(status='FINISHED')}">Finished</a>
-</p>
+</nav>
+
+<p class="empty" th:if="${#lists.isEmpty(books)}">No Books Found</p>
+
 <div class="book-grid" th:unless="${#lists.isEmpty(books)}">
     <article class="book-card" th:each="book:${books}">
-        <h3 class="book_title" th:text="${book.title}">Title</h3>
+        <h3 class="book-title" th:text="${book.title}">Title</h3>
         <p class="book-author" th:text="${book.author}">Author</p>
 
         <p class="book-tags">
@@ -42,31 +84,6 @@
     </article>
 </div>
 
-<h2>Add New</h2>
-
-<form method="post" th:action="@{/books}" th:object="${bookForm}">
-    <p><label>Title <input type="text" th:field="*{title}" maxlength="255" required></label>
-    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
-    </p>
-    <p><label>Author<input type="text" th:field="*{author}" maxlength="255" required></label>
-    <span th:if="${#fields.hasErrors('author')}" th:errors="*{author}" style="color:red"></span>
-    </p>
-    <p><label>Genre<input type="text" th:field="*{genre}" maxlength="100"></label>
-        <span th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color:red"></span>
-    </p>
-    <p><label>Status
-    <select th:field="*{status}">
-        <option th:each="s : ${T(com.example.booktracker.BookStatus).values()}" th:value="${s}" th:text="${s.label}"></option>
-    </select>
-    </label></p>
-    <p><label>Rating(&#9733;)<input type="number" th:field="*{rating}" min="1" max="5"></label>
-        <span th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" style="color:red"></span>
-    </p>
-    <p><label>Review <textarea th:field="*{review}" rows="4" cols="40"></textarea></label>
-        <span th:if="${#fields.hasErrors('review')}" th:errors="*{review}" style="color:red"></span>
-    </p>
-    <button type="submit">Add Book</button>
-</form>
 
 </body>
 </html>

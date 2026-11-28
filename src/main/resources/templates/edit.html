@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Norn-Edit Book</title>
 </head>
 
-<body>
-<h1>Edit Book</h1>
+<body class="edit-page">
+<h1 class="edit-title">Edit Book</h1>
 
-<form method="post" th:action="@{/books/{id}/edit(id=${bookId})}" th:object="${bookForm}">
+<form class="edit-form" method="post" th:action="@{/books/{id}/edit(id=${bookId})}" th:object="${bookForm}">
 
     <p><label>Title <input type="text" th:field="*{title}" maxlength="255" required></label>
-        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
+        <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
     </p>
     <p><label>Author<input type="text" th:field="*{author}" maxlength="255" required></label>
-        <span th:if="${#fields.hasErrors('author')}" th:errors="*{author}" style="color:red"></span>
+        <span class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}" style="color:red"></span>
     </p>
     <p><label>Genre<input type="text" th:field="*{genre}" maxlength="100"></label>
-        <span th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color:red"></span>
+        <span class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" style="color:red"></span>
     </p>
     <p><label>Status
         <select th:field="*{status}">
@@ -25,14 +29,14 @@
         </select>
     </label></p>
     <p><label>Rating(&#9733;)<input type="number" th:field="*{rating}" min="1" max="5"></label>
-        <span th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" style="color:red"></span>
+        <span class="error" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" style="color:red"></span>
     </p>
     <p><label>Review <textarea th:field="*{review}" rows="4" cols="40"></textarea></label>
-        <span th:if="${#fields.hasErrors('review')}" th:errors="*{review}" style="color:red"></span>
+        <span class="error" th:if="${#fields.hasErrors('review')}" th:errors="*{review}" style="color:red"></span>
     </p>
 
     <button type="submit">Save Changes</button>
-    <a th:href="@{/books}">Cancel</a>
+    <a class="cancel" th:href="@{/books}">Cancel</a>
 </form>
 </body>
 </html>
