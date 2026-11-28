@@ -8,44 +8,42 @@
 
 </head>
 <body>
-<h1>My Books</h1>
+<h1 class="mybooks">MY BOOKS</h1>
 <form method="get" th:action="@{/books}">
-    <input type="text" name="q" th:value="${q}" placeholder="Search by title">
-    <button>Search</button>
+    <input type="text" name="q" th:value="${q}">
+    <button type="submit">Search</button>
 </form>
 
 <p th:if="${#lists.isEmpty(books)}">No Books Found</p>
-<p>
+<p class="sort">
     <a th:href="@{/books}">All</a>
     <a th:href="@{/books(status='TBR')}">To Be Read</a>
     <a th:href="@{/books(status='READING')}">Currently Reading</a>
     <a th:href="@{/books(status='FINISHED')}">Finished</a>
 </p>
+<div class="book-grid" th:unless="${#lists.isEmpty(books)}">
+    <article class="book-card" th:each="book:${books}">
+        <h3 class="book_title" th:text="${book.title}">Title</h3>
+        <p class="book-author" th:text="${book.author}">Author</p>
 
-<table th:unless="${#lists.isEmpty(books)}" border="1" cellpadding="6">
-    <thead>
-    <tr>
-        <th>Title</th><th>Author</th><th>Genre</th><th>Status</th><th>Rating</th><th>Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="book : ${books}">
-        <td th:text="${book.title}">Title</td>
-        <td th:text="${book.author}">Author</td>
-        <td th:text="${book.genre}">Genre</td>
-        <td th:text="${book.status.label}">Status</td>
-        <td th:text="${book.rating}">Rating</td>
-        <td>
+        <p class="book-tags">
+            <span class="tag" th:if="${book.genre != null}" th:text="${book.genre}">Genre</span>
+            <span class="tag" th:text="${book.status.label}">Status</span>
+        </p>
+
+        <p class="book-rating" th:if="${book.rating!=null}" th:text="${'★'.repeat(book.rating)}"></p>
+
+        <div class="book-actions">
             <a th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a>
-            <form method="post" th:action="@{/books/{id}/delete(id=${book.id})}" onsubmit="return confirm('Delete this Books?')">
+            <form method="post" th:action="@{/books/{id}/delete(id=${book.id})}" onsubmit="return confirm('Delete this book?');">
                 <button type="submit">Delete</button>
             </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+        </div>
+    </article>
+</div>
 
 <h2>Add New</h2>
+
 <form method="post" th:action="@{/books}" th:object="${bookForm}">
     <p><label>Title <input type="text" th:field="*{title}" maxlength="255" required></label>
     <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
