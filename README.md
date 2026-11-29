@@ -1,7 +1,7 @@
 # Norn
 
 A simple book tracker. Keep a list of books you want to read, are reading, or have finished, with a rating and a short review for each.
-Currently deployed at - https://norn.onrender.com/books
+Currently deployed at - https://norn.onrender.com/books   . It doesnt have a login page so currently anyone can add edit and delete any book in there for everyone to see.
 
 ## Features
 
